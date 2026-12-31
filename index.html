@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b1e">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="С Новым годом! Зимняя улица с сюрпризами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="С Новым годом, Вася!">
+<meta property="og:description" content="Зимняя улица, где в каждом окне — кусочек наших приколов">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%E2%9B%84%3C/text%3E%3C/svg%3E">
+<title>С Новым годом!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 3D сцена -->
+<canvas id="scene" aria-label="Зимняя 3D-улица" role="img"></canvas>
+<div id="labels" class="labels" aria-label="Окна домов"></div>
+<div id="fallbackStreet" class="fallback-street" hidden></div>
+
+<!-- UI поверх 3D -->
+<header class="hud">
+  <h1 id="heroTitle">С Новым годом!</h1>
+  <p class="hero-sub" id="heroSub"></p>
+  <div class="chip" id="chip">🎄 До Нового года в <span id="chipCity"></span>: <b data-countdown>--:--:--</b></div>
+  <div class="nav" id="nav" aria-label="Окна домов"></div>
+</header>
+
+<div class="hint" id="hint">тяни в стороны — осмотреться, вверх-вниз — идти · жми на домики и снеговиков</div>
+
+<div class="catchbar" id="catchbar" role="status" aria-live="polite">
+  <span class="catch-title">⛄ Снеговики: <b id="catchCount">0/7</b></span>
+  <span id="catchWords"></span>
+</div>
+
+<!-- Кнопки -->
+<button class="sound-btn" id="soundBtn" type="button" aria-label="Звук" aria-pressed="true">🔊</button>
+<button class="music-btn" id="musicBtn" type="button" aria-label="Включить или выключить музыку" hidden>♪</button>
+
+<!-- Модальное окно -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" hidden>
+  <div id="modalBody"></div>
+</div>
+
+<audio id="bgMusic" loop preload="none"></audio>
+
+<script src="lib/three.min.js"></script>
+<script src="config.js"></script>
+<script src="sound.js"></script>
+<script src="scene.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
